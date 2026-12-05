@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Confirm your TryIt email</title>
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="/staging/reset-password.css">
+<script src="/staging/confirm.js"></script>
+<script src="/vendor/supabase-js-2.119.0.umd.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="logo" aria-hidden="true">T</div>
+  <div>
+    <div class="brand">TryIt</div>
+    <div class="tagline">Discover. Try. Inspire.</div>
+  </div>
+</header>
+
+<main class="card" aria-live="polite">
+  <!-- Invalid / missing link -->
+  <section id="state-invalid" hidden>
+    <h1>Confirmation link problem</h1>
+    <p class="msg">This confirmation link is invalid. Request a new one from the TryIt Staging app.</p>
+  </section>
+
+  <!-- Valid-looking link: nothing is sent until Confirm email -->
+  <section id="state-start" hidden>
+    <h1>Confirm your TryIt email</h1>
+    <p class="muted">Tap Confirm email to finish creating your TryIt Staging account.</p>
+    <p id="start-error" class="error" role="alert" hidden></p>
+    <button id="continue-btn" class="btn" type="button">Confirm email</button>
+  </section>
+
+  <!-- Link expired / used -->
+  <section id="state-expired" hidden>
+    <h1>Confirmation link problem</h1>
+    <p class="msg">This link has expired or was already used. Request a new one from the TryIt Staging app.</p>
+  </section>
+
+  <!-- Done -->
+  <section id="state-done" hidden>
+    <h1>All set</h1>
+    <p class="msg">Email confirmed. Open TryIt Staging and sign in.</p>
+  </section>
+</main>
+
+<footer>© 2026 TryIt · Discover. Try. Inspire.</footer>
+</body>
+</html>
