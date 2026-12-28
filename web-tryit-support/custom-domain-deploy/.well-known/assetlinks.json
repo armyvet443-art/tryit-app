@@ -1,0 +1,26 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.tryitapp.app",
+      "sha256_cert_fingerprints": [
+        "A4:9B:94:36:DE:40:E8:56:A3:5D:95:F8:74:72:78:48:43:40:C9:E9:9B:A0:0F:2D:E8:D1:14:12:66:CE:1D:2B"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.tryitapp.app.staging",
+      "sha256_cert_fingerprints": [
+        "FA:21:6D:04:48:B8:A6:1E:CE:30:95:10:70:B3:EA:8F:28:FA:1F:28:B3:7C:A6:C4:3A:67:D7:96:70:F0:8C:9E"
+      ]
+    }
+  }
+]

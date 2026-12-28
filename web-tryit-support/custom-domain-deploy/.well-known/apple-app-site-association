@@ -1,0 +1,52 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "N9YYZ3Y8G9.com.tryitapp.app"
+        ],
+        "components": [
+          {
+            "/": "/@*",
+            "comment": "Production user profile by handle"
+          },
+          {
+            "/": "/u/*",
+            "comment": "Production user profile by handle or UUID"
+          },
+          {
+            "/": "/post/*",
+            "comment": "Production post detail by UUID"
+          },
+          {
+            "/": "/p/*",
+            "comment": "Production short post detail alias by UUID"
+          }
+        ]
+      },
+      {
+        "appIDs": [
+          "N9YYZ3Y8G9.com.tryitapp.app.staging"
+        ],
+        "components": [
+          {
+            "/": "/staging/@*",
+            "comment": "Isolated staging profile test route"
+          },
+          {
+            "/": "/staging/u/*",
+            "comment": "Isolated staging profile test route"
+          },
+          {
+            "/": "/staging/post/*",
+            "comment": "Isolated staging post test route"
+          },
+          {
+            "/": "/staging/p/*",
+            "comment": "Isolated staging short post test route"
+          }
+        ]
+      }
+    ]
+  }
+}
