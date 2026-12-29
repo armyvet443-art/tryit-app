@@ -1,0 +1,93 @@
+name: Publish legacy privacy redirects to GitHub Pages
+
+# Requires repository Settings > Pages > Source to be "GitHub Actions".
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build allowlisted Pages artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf _site
+          mkdir -p _site/tryit/public
+
+          for f in privacy-policy.html tryit/public/privacy-policy.html; do
+            if [ ! -f "$f" ] || [ -L "$f" ]; then
+              echo "Missing or unsafe required file: $f" >&2
+              exit 1
+            fi
+            if [ "$(git hash-object -- "$f")" != "a7223482e202d5b6b35f8e51a1e4f75579bc9f02" ]; then
+              echo "Unexpected content in legacy redirect: $f" >&2
+              exit 1
+            fi
+            cp -- "$f" "_site/$f"
+          done
+
+          cat > _site/index.html <<'HTML'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>TryIt</title>
+          <meta http-equiv="refresh" content="0; url=https://thetryitapp.com/">
+          <link rel="canonical" href="https://thetryitapp.com/">
+          <meta name="robots" content="noindex">
+          <script>window.location.replace("https://thetryitapp.com/");</script>
+          </head>
+          <body>
+          <p>The official TryIt website is <a href="https://thetryitapp.com/">https://thetryitapp.com/</a>.</p>
+          </body>
+          </html>
+          HTML
+
+          expected=$(printf '%s\n' index.html privacy-policy.html tryit/public/privacy-policy.html | LC_ALL=C sort)
+          actual=$(cd _site && find . \( -type f -o -type l \) | sed 's|^\./||' | LC_ALL=C sort)
+          if [ "$actual" != "$expected" ]; then
+            echo "Pages artifact does not match the allowlist" >&2
+            exit 1
+          fi
+          find _site -type f | LC_ALL=C sort
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
