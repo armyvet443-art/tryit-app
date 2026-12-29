@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/privacy",
+      "destination": "/privacy-policy.html",
+      "permanent": true
+    },
+    {
+      "source": "/privacy/",
+      "destination": "/privacy-policy.html",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/support",
@@ -11,6 +23,14 @@
     {
       "source": "/delete-account",
       "destination": "/delete-account.html"
+    },
+    {
+      "source": "/community-guidelines",
+      "destination": "/community-guidelines.html"
+    },
+    {
+      "source": "/child-safety",
+      "destination": "/child-safety.html"
     },
     {
       "source": "/post/:id",
